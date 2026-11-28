@@ -101,7 +101,16 @@ void Mission::exportRoute(const std::string& filename) const
 {
     std::ofstream file(filename);
 
-    file << "latitude,longitude,type\n";
+    file << "latitude,longitude,type,id\n";
+
+    // Detected objects
+    for(const auto& detection : detections)
+    {
+        file << detection.latitude << ","
+         << detection.longitude << ","
+         << detection.type << ","
+         << detection.id << "\n";
+    }
 
 
     // Boundary
@@ -109,7 +118,7 @@ void Mission::exportRoute(const std::string& filename) const
     {
         file << point.latitude << ","
              << point.longitude
-             << ",boundary\n";
+             << ",boundary,\n";
     }
 
 
@@ -118,12 +127,23 @@ void Mission::exportRoute(const std::string& filename) const
     {
         file << point.latitude << ","
              << point.longitude
-             << ",route\n";
+             << ",route,\n";
     }
 
 
     file.close();
 }
+
+void Mission::addDetection(const Detection& detection)
+{
+    detections.push_back(detection);
+}
+
+std::vector<Detection> Mission::getDetections() const
+{
+    return detections;
+}
+
 bool Mission::validateRoute() const
 {
     // Temporary implementation

@@ -36,8 +36,6 @@ int main()
 
     mission.generateRoute();
 
-    mission.exportRoute("mission_map.csv");
-
     std::cout << "Route contains "
               << mission.getRoute().size()
               << " waypoint(s).\n";
@@ -82,5 +80,62 @@ int main()
           << mission.getMinLongitude()
           << "\n\n";
 
+          std::cout << "\nDetected Objects\n\n";
+
+      mission.addDetection(
+      {
+            1,
+            "Rock",
+            33.2114,
+            -97.1486
+      });
+
+      mission.addDetection(
+      {
+            2,
+            "Rock",
+            33.2128,
+            -97.1472
+      });
+
+      mission.addDetection(
+      {
+            3,
+            "Weed",
+            33.2139,
+            -97.1461
+      });
+
+      mission.addDetection(
+      {
+            4,
+            "Unknown",
+             33.2147,
+            -97.1491
+      });
+
+      std::cout << "\nDetected Objects\n\n";
+
+      for(const Detection& detection : mission.getDetections())
+      {
+            std::cout << "ID: "
+              << detection.id
+              << "\n";
+
+            std::cout << "Type: "
+              << detection.type
+              << "\n";
+
+            std::cout << "Latitude: "
+              << detection.latitude
+              << "\n";
+
+            std::cout << "Longitude: "
+              << detection.longitude
+              << "\n\n";
+      }
+
+      mission.exportRoute("../visualization/mission_map.csv");
+      
     return 0;
 }

@@ -6,6 +6,7 @@
 
 #include "Waypoint.h"
 #include "RobotConfig.h"
+#include "Detection.h"
 
 class Mission
 {
@@ -14,6 +15,8 @@ private:
     std::vector<Waypoint> fieldBoundary;
 
     std::vector<Waypoint> route;
+
+    std::vector<Detection> detections;
 
     Waypoint robotPosition;
 
@@ -41,11 +44,15 @@ public:
 
     void exportRoute(const std::string& filename) const;
 
+    void addDetection(const Detection& detection);
+
     bool validateRoute() const;
 
     const std::vector<Waypoint>& getRoute() const;
 
     const std::vector<Waypoint>& getBoundary() const;
+
+    std::vector<Detection> getDetections() const;
 
     double getMinLatitude() const;
     double getMaxLatitude() const;
